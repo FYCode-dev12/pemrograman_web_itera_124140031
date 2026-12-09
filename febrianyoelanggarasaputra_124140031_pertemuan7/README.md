@@ -127,12 +127,113 @@ Aplikasi frontend dapat diakses pada **`http://localhost:5173`** dan berkomunika
 
 ---
 
-## 8. Struktur Direktori
+## 8. Dokumentasi (Screenshot)
+
+Seluruh tangkapan layar tersimpan di folder [`docs/`](docs/).
+
+### A. Backend: Server, Migrasi & Pengujian
+
+**Server Pyramid berjalan (`pserve`)**
+
+![01_server_pserve](docs/01_server_pserve.png)
+
+**Riwayat & status migrasi Alembic**
+
+![02_alembic_migration](docs/02_alembic_migration.png)
+
+**Hasil `pytest -v`: 8 tes lulus**
+
+![03_pytest](docs/03_pytest.png)
+
+### B. Endpoint Category & Product
+
+**`GET /api/v1/health`**
+
+![04_health](docs/04_health.png)
+
+**`GET /api/v1/categories` beserta `product_count`**
+
+![05_categories_get_all](docs/05_categories_get_all.png)
+
+**`GET /api/v1/categories/1` beserta daftar produknya**
+
+![06_categories_get_detail](docs/06_categories_get_detail.png)
+
+**`POST /api/v1/categories` (slug dibuat otomatis)**
+
+![07_categories_post](docs/07_categories_post.png)
+
+**`POST /api/v1/categories` gagal validasi Marshmallow (400)**
+
+![08_categories_post_error_400](docs/08_categories_post_error_400.png)
+
+**`GET /api/v1/products?category_id=1` dengan nested `category`**
+
+![09_products_get_all](docs/09_products_get_all.png)
+
+**`POST /api/v1/products`**
+
+![10_products_post](docs/10_products_post.png)
+
+**`POST /api/v1/products` gagal validasi SKU/harga/stok (400)**
+
+![11_products_post_error_400](docs/11_products_post_error_400.png)
+
+**`GET /api/v1/products/{id}`**
+
+![12_products_get_detail](docs/12_products_get_detail.png)
+
+**`PUT /api/v1/products/{id}` (ubah harga & stok)**
+
+![13_products_put](docs/13_products_put.png)
+
+**`DELETE /api/v1/categories/{id}` ditolak karena masih ada produk aktif (400)**
+
+![14_categories_delete_blocked](docs/14_categories_delete_blocked.png)
+
+**`DELETE /api/v1/products/{id}` beserta header CORS**
+
+![15_products_delete](docs/15_products_delete.png)
+
+**`GET /api/v1/products/{id}` setelah dihapus (404)**
+
+![16_products_get_404](docs/16_products_get_404.png)
+
+**`DELETE /api/v1/categories/{id}` berhasil setelah produknya dihapus**
+
+![17_categories_delete](docs/17_categories_delete.png)
+
+### C. Bonus: Frontend React
+
+**Frontend: halaman Ringkasan Inventaris**
+
+![18_frontend_dashboard](docs/18_frontend_dashboard.png)
+
+**Frontend: Katalog Produk**
+
+![19_frontend_products](docs/19_frontend_products.png)
+
+**Frontend: Detail Produk**
+
+![20_frontend_product_detail](docs/20_frontend_product_detail.png)
+
+**Frontend: form produk menampilkan pesan validasi dari server**
+
+![21_frontend_product_form_validation](docs/21_frontend_product_form_validation.png)
+
+**Frontend: Manajemen Kategori**
+
+![22_frontend_categories](docs/22_frontend_categories.png)
+
+---
+
+## 9. Struktur Direktori
 
 ```text
 febrianyoelanggarasaputra_124140031_pertemuan7/
 ├── .gitignore
 ├── README.md
+├── docs/                 # screenshot dokumentasi
 ├── backend/
 │   ├── .env.example
 │   ├── development.ini
